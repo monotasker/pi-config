@@ -364,8 +364,8 @@ export default function (pi: ExtensionAPI) {
 		if (event.toolName === "web_search" && event.input?.query) {
 			const query = event.input.query as string;
 			const confirmed = await ctx.ui.confirm(
-				`Allow web search${query ? ` for: "${query}"` : ""}?`,
-				"web_search"
+				`Allow web search?`,
+				query || ""
 			);
 			if (!confirmed) {
 				return { block: true, reason: "Web search was not approved by user" };
